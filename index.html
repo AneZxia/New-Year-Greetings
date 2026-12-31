@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10192a">
+  <meta name="description" content="A little New Year's wish, just for you.">
+  <title>A New Year's Letter</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <main class="stage">
+    <div class="ornament" aria-hidden="true">✦</div>
+    <div class="eyebrow">A NEW YEAR · A NEW CHAPTER</div>
+    <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+      <div class="year" data-year>2027</div>
+      <h1 id="welcome-title">Happy New Year<span>!</span></h1>
+      <p class="sub">A little something, just for <span id="welcome-name">you</span>.</p>
+      <button id="envelope" class="envelope" aria-label="Open your New Year's letter" aria-expanded="false" aria-controls="letter">
+        <span class="envelope-paper"><span>FOR YOU</span><span>✧</span></span>
+        <span class="envelope-front"></span>
+        <span class="envelope-flap"></span>
+        <span class="seal" aria-hidden="true">✦</span>
+      </button>
+      <button id="open" class="gold-button" type="button">Open your letter <span aria-hidden="true">↗</span></button>
+      <p class="hint">A wish for the year ahead.</p>
+    </section>
+
+    <article id="letter" class="letter" hidden aria-labelledby="letter-heading">
+      <div class="letter-top"><span>NEW YEAR'S DAY</span><span data-year>2027</span></div>
+      <div class="letter-star" aria-hidden="true">✧</div>
+      <h2 id="letter-heading" tabindex="-1">Dear <span id="recipient"></span>,</h2>
+      <div id="message" class="message"></div>
+      <p class="closing">With warm wishes,</p>
+      <p id="sender" class="signature"></p>
+      <div class="letter-bottom"></div>
+      <button id="replay" class="quiet-button" type="button">↻ Read again</button>
+    </article>
+
+    <section id="creator" class="creator" hidden aria-labelledby="creator-title">
+      <h1 id="creator-title">Make it personal.</h1>
+      <p class="sub">Write a greeting and create a link for someone special.</p>
+      <form id="greeting-form">
+        <label>Recipient name <input id="input-name" maxlength="60" required></label>
+        <label>Your name <input id="input-sender" maxlength="60" required></label>
+        <label>Year <input id="input-year" type="number" min="2027" max="2100" required></label>
+        <label>Message <textarea id="input-message" rows="7" maxlength="1800" required></textarea></label>
+        <p class="hint privacy">Anyone with your personalized link can read the message. Avoid private information.</p>
+        <button class="gold-button" type="submit">Create greeting link <span aria-hidden="true">↗</span></button>
+      </form>
+      <div id="share-result" hidden>
+        <label>Personalized link <textarea id="share-link" rows="3" readonly></textarea></label>
+        <div class="actions">
+          <button id="copy-link" class="gold-button" type="button">Copy link</button>
+          <a id="preview-link" class="quiet-button" target="_blank" rel="noopener">Preview greeting ↗</a>
+        </div>
+        <p id="status" class="hint" role="status"></p>
+      </div>
+    </section>
+    <footer>MADE FOR A BRIGHTER TOMORROW <span aria-hidden="true">✧</span></footer>
+  </main>
+</body>
+</html>
